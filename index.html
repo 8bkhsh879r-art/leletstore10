@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lelet Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --rosa:#ff4f9a;
+  --rosa2:#ff7ab8;
+  --bg:#fafafa;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+
+body{background:var(--bg);}
+
+/* HEADER */
+header{
+  background:linear-gradient(135deg,var(--rosa),var(--rosa2));
+  text-align:center;
+  color:white;
+  padding:18px;
+}
+
+.logo{
+  font-family:"Great Vibes",cursive;
+  font-size:34px;
+}
+
+/* HERO TECH FEMININO */
+.hero{
+  height:230px;
+  background:
+  linear-gradient(rgba(255,79,154,0.25),rgba(255,122,184,0.25)),
+  url("https://images.unsplash.com/photo-1511707171634-5f897ff02aa9");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-align:center;
+}
+
+.hero h2{font-size:22px;}
+.hero p{font-size:13px;}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:15px;
+  background:white;
+}
+
+nav button{
+  border:none;
+  padding:8px 14px;
+  border-radius:20px;
+  background:#ffe3ee;
+  color:#ff4f9a;
+  cursor:pointer;
+}
+
+/* GRID */
+.container{
+  display:none;
+  padding:20px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.active{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:18px;
+}
+
+/* CARD */
+.product{
+  background:white;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.05);
+}
+
+.product img{
+  width:100%;
+  height:170px;
+  object-fit:contain;
+  background:#fff;
+  padding:10px;
+}
+
+.info{padding:10px;}
+
+.price{
+  color:#ff4f9a;
+  font-weight:600;
+  margin:5px 0;
+}
+
+button.add{
+  width:100%;
+  padding:8px;
+  border:none;
+  border-radius:10px;
+  background:#ff4f9a;
+  color:white;
+  cursor:pointer;
+}
+
+/* CART */
+#cartBtn{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  background:#ff4f9a;
+  color:white;
+  padding:12px 14px;
+  border-radius:50px;
+  cursor:pointer;
+}
+
+#cart{
+  position:fixed;
+  right:-360px;
+  top:0;
+  width:320px;
+  height:100%;
+  background:white;
+  padding:15px;
+  transition:.3s;
+  display:flex;
+  flex-direction:column;
+}
+
+#cart.open{right:0;}
+
+.item{
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+input,select{
+  margin-top:8px;
+  padding:8px;
+  border-radius:10px;
+  border:1px solid #eee;
+}
+
+button.pay{
+  margin-top:10px;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:#25d366;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Lelet Store</div>
+</header>
+
+<div class="hero">
+  <h2>Acessórios para celular 💖</h2>
+  <p>Capinhas, películas e proteção com estilo feminino</p>
+</div>
+
+<nav>
+<button onclick="show('capas')">Capas</button>
+<button onclick="show('peliculas')">Películas</button>
+<button onclick="show('carregador')">Carregador</button>
+<button onclick="show('termicas')">Térmicos</button>
+<button onclick="show('camera')">Câmera</button>
+</nav>
+
+<!-- CAPAS -->
+<div id="capas" class="container active">
+  <div class="product">
+    <img src="https://cdn-icons-png.flaticon.com/512/1041/1041916.png">
+    <div class="info">
+      <h4>Capa Silicone</h4>
+      <div class="price">R$ 15</div>
+      <button class="add" onclick="add('Capa Silicone',15)">Adicionar</button>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://cdn-icons-png.flaticon.com/512/1041/1041936.png">
+    <div class="info">
+      <h4>Capa Premium</h4>
+      <div class="price">R$ 30</div>
+      <button class="add" onclick="add('Capa Premium',30)">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- PELICULAS -->
+<div id="peliculas" class="container">
+  <div class="product">
+    <img src="https://cdn-icons-png.flaticon.com/512/545/545705.png">
+    <div class="info">
+      <h4>Película Normal</h4>
+      <div class="price">R$ 10</div>
+      <button class="add" onclick="add('Película Normal',10)">Adicionar</button>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="https://cdn-icons-png.flaticon.com/512/545/545684.png">
+    <div class="info">
+      <h4>Película Privacidade</h4>
+      <div class="price">R$ 20</div>
+      <button class="add" onclick="add('Película Privacidade',20)">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- CARREGADOR -->
+<div id="carregador" class="container">
+  <div class="product">
+    <img src="https://cdn-icons-png.flaticon.com/512/3103/3103446.png">
+    <div class="info">
+      <h4>Carregador Turbo</h4>
+      <div class="price">R$ 50</div>
+      <button class="add" onclick="add('Carregador Turbo',50)">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TERMICOS -->
+<div id="termicas" class="container">
+  <div class="product">
+    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png">
+    <div class="info">
+      <h4>Copo Térmico</h4>
+      <div class="price">R$ 25</div>
+      <button class="add" onclick="add('Copo Térmico',25)">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- CAMERA -->
+<div id="camera" class="container">
+  <div class="product">
+    <img src="https://cdn-icons-png.flaticon.com/512/685/685655.png">
+    <div class="info">
+      <h4>Protetor de Câmera</h4>
+      <div class="price">R$ 5</div>
+      <button class="add" onclick="add('Protetor de Câmera',5)">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART -->
+<div id="cartBtn" onclick="toggle()">🛒</div>
+
+<div id="cart">
+  <h3>Carrinho 💖</h3>
+
+  <div id="items"></div>
+
+  <input id="nome" placeholder="Nome">
+
+  <select id="pag">
+    <option>Pix</option>
+    <option>Dinheiro</option>
+    <option>Cartão</option>
+  </select>
+
+  <button class="pay" onclick="send()">Finalizar WhatsApp</button>
+</div>
+
+<script>
+let cart=[];
+
+function show(id){
+  document.querySelectorAll('.container').forEach(c=>c.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function add(n,p){
+  let i=cart.find(x=>x.name===n);
+  if(i)i.qty++; else cart.push({name:n,price:p,qty:1});
+  render();
+}
+
+function render(){
+  let box=document.getElementById('items');
+  box.innerHTML="";
+  cart.forEach(i=>{
+    box.innerHTML+=`
+      <div class="item">
+        ${i.name} x${i.qty}
+      </div>
+    `;
+  });
+}
+
+function toggle(){
+  document.getElementById('cart').classList.toggle('open');
+}
+
+function send(){
+  let nome=document.getElementById('nome').value;
+  let msg=`💖 Lelet Store%0A👤 ${nome}%0A%0A`;
+
+  cart.forEach(i=>{
+    msg+=`${i.name} x${i.qty}%0A`;
+  });
+
+  window.open("https://wa.me/5521996758541?text="+msg,"_blank");
+}
+</script>
+
+</body>
+</html>
